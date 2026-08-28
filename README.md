@@ -44,4 +44,4 @@ Each criterion contains five subcriteria that are scored according to the TVT me
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/bloomingmiracle/tvt-technology-valuation.git>
