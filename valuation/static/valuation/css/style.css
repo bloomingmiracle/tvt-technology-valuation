@@ -1,0 +1,345 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #1f2937;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.eyebrow {
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin: 0 0 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #2563eb;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #6b7280;
+    max-width: 520px;
+    margin-bottom: 35px;
+}
+
+.start-button {
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    padding: 16px 26px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.start-button span {
+    margin-left: 10px;
+}
+
+.hero-visual {
+    min-width: 380px;
+}
+
+.visual-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.visual-card p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.progress-container {
+    height: 12px;
+    background-color: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 68%;
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 20px;
+}
+
+.development-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+
+/* =========================
+   EVALUATION PAGE
+========================= */
+
+.evaluation-page {
+    min-height: 100vh;
+    padding: 50px 10%;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 70px;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+.evaluation-header {
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.evaluation-header h1 {
+    font-size: 3.5rem;
+    margin: 15px 0 20px;
+    color: #1f2937;
+}
+
+.evaluation-header > p:last-child {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #6b7280;
+}
+
+/* Step indicator */
+
+.step-indicator {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-width: 950px;
+    position: relative;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #9ca3af;
+    text-align: center;
+    min-width: 100px;
+}
+
+.step span {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.step.active {
+    color: #2563eb;
+}
+
+.step.active span {
+    background-color: #2563eb;
+    color: white;
+}
+
+.score-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.score-btn {
+    width: 48px;
+    height: 42px;
+    border: 1px solid #d6dbe5;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #2d3748;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.score-btn:hover {
+    border-color: #3568c9;
+    color: #3568c9;
+    transform: translateY(-2px);
+}
+
+.score-btn.selected {
+    background-color: #3568c9;
+    color: white;
+    border-color: #3568c9;
+}
+
+.evaluation-actions {
+    margin-top: 50px;
+    padding-bottom: 80px;
+}
+
+.continue-btn {
+    background: #2f62b8;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.continue-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* =========================
+   MULTI-STEP EVALUATION
+========================= */
+
+
+/* Hide all assessment steps */
+
+.assessment-step {
+    display: none;
+}
+
+
+/* Show only the active step */
+
+.assessment-step.active-step {
+    display: block;
+}
+
+
+/* Completed step indicator */
+
+.step.completed span {
+    background-color: #2e9b62;
+    color: white;
+}
+
+
+/* Completed step text */
+
+.step.completed p {
+    color: #2e9b62;
+}
+
+
+/* Active step indicator */
+
+.step.active span {
+    background-color: #3567b7;
+    color: white;
+}
+
+
+/* Future steps */
+
+.step:not(.active):not(.completed) span {
+    background-color: #e5e7eb;
+    color: #7a8494;
+}
+
+
+/* Back button */
+
+.back-btn {
+    padding: 14px 28px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    background-color: white;
+
+    color: #374151;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+/* Continue button */
+
+.continue-btn {
+    cursor: pointer;
+}
+
+
+/* Actions layout */
+
+.evaluation-actions {
+    display: flex;
+
+    gap: 16px;
+
+    margin-top: 32px;
+}
+.assessment-step {
+    display: none;
+}
+
+.assessment-step.active-step {
+    display: block;
+}
+
+.step.completed span {
+    background-color: #2f855a;
+    color: white;
+}
+
+.step.completed p {
+    color: #2f855a;
+}

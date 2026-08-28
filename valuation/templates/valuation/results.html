@@ -1,0 +1,418 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>TVT Results</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'valuation/css/style.css' %}"
+    >
+
+    <style>
+
+        @media print {
+
+            .back-link,
+            .evaluation-actions {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .evaluation-page {
+                max-width: 100%;
+                margin: 0;
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="evaluation-page">
+
+        <a
+            href="{% url 'home' %}"
+            class="back-link"
+        >
+            ← Back to home
+        </a>
+
+
+        <div class="evaluation-header">
+
+            <p class="eyebrow">
+                TVT RESULTS
+            </p>
+
+            <h1>
+                Technology Valuation Results
+            </h1>
+
+            <p>
+                Here is the result of your technology evaluation.
+            </p>
+
+        </div>
+
+
+        <section class="results-card">
+
+            <h2>
+                Evaluation Scores
+            </h2>
+
+
+            <!-- TECHNICAL CAPABILITY -->
+
+            <div class="score-section">
+
+                <h3>
+                    Technical Capability
+                </h3>
+
+                <div class="result-row">
+
+                    <span>
+                        Raw Score
+                    </span>
+
+                    <strong>
+                        {{ technical_raw }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weight
+                    </span>
+
+                    <strong>
+                        {{ technical_weight }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weighted Score
+                    </span>
+
+                    <strong>
+                        {{ technical_weighted }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- DIFFERENTIATION -->
+
+            <div class="score-section">
+
+                <h3>
+                    Differentiation
+                </h3>
+
+                <div class="result-row">
+
+                    <span>
+                        Raw Score
+                    </span>
+
+                    <strong>
+                        {{ differentiation_raw }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weight
+                    </span>
+
+                    <strong>
+                        {{ differentiation_weight }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weighted Score
+                    </span>
+
+                    <strong>
+                        {{ differentiation_weighted }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- MARKET -->
+
+            <div class="score-section">
+
+                <h3>
+                    Market
+                </h3>
+
+                <div class="result-row">
+
+                    <span>
+                        Raw Score
+                    </span>
+
+                    <strong>
+                        {{ market_raw }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weight
+                    </span>
+
+                    <strong>
+                        {{ market_weight }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weighted Score
+                    </span>
+
+                    <strong>
+                        {{ market_weighted }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIABILITY -->
+
+            <div class="score-section">
+
+                <h3>
+                    Viability
+                </h3>
+
+                <div class="result-row">
+
+                    <span>
+                        Raw Score
+                    </span>
+
+                    <strong>
+                        {{ viability_raw }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weight
+                    </span>
+
+                    <strong>
+                        {{ viability_weight }}
+                    </strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <span>
+                        Weighted Score
+                    </span>
+
+                    <strong>
+                        {{ viability_weighted }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- TOTAL SCORE -->
+
+            <div class="result-row">
+
+                <span>
+                    Total TVT Score
+                </span>
+
+                <strong>
+                    {{ total_score }}
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>
+                    Technology Development
+                </span>
+
+                <strong>
+                    {{ development_percentage|floatformat:2 }}%
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>
+                    Development Level
+                </span>
+
+                <strong>
+                    {{ development_level }}
+                </strong>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- TECHNOLOGY VALUE -->
+
+            <h2>
+                Technology Value
+            </h2>
+
+
+            <div class="result-row">
+
+                <span>
+                    Up-front Value
+                </span>
+
+                <strong>
+                    {{ upfront_value|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>
+                    Technology Value
+                </span>
+
+                <strong>
+                    {{ technology_value|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- ROYALTY -->
+
+            <h2>
+                Royalty
+            </h2>
+
+
+            <div class="result-row">
+
+                <span>
+                    Selected Category
+                </span>
+
+                <strong>
+                    {{ category }}
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>
+                    Royalty Rate
+                </span>
+
+                <strong>
+                    {{ royalty_rate|floatformat:2 }}%
+                </strong>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="evaluation-actions">
+
+                <button
+                    type="button"
+                    class="back-btn"
+                    onclick="window.print()"
+                >
+                    🖨 Print / Save as PDF
+                </button>
+
+
+                <a
+                    href="{% url 'evaluation' %}"
+                    class="continue-btn"
+                >
+                    New Evaluation →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

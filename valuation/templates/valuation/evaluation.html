@@ -1,0 +1,1067 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TVT Evaluation</title>
+
+    <link rel="stylesheet" href="{% static 'valuation/css/style.css' %}">
+</head>
+
+<body>
+
+    <main class="evaluation-page">
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to home
+        </a>
+
+
+        <div class="evaluation-header">
+
+            <p class="eyebrow">TVT ASSESSMENT</p>
+
+            <h1>Technology Evaluation</h1>
+
+            <p>
+                Evaluate your technology across the main criteria
+                of the TVT methodology.
+            </p>
+
+        </div>
+
+
+        <!-- STEP INDICATOR -->
+
+        <div class="step-indicator">
+
+            <div class="step active">
+                <span>1</span>
+                <p>Technical<br>Capability</p>
+            </div>
+
+            <div class="step">
+                <span>2</span>
+                <p>Differentiation</p>
+            </div>
+
+            <div class="step">
+                <span>3</span>
+                <p>Market</p>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <p>Viability</p>
+            </div>
+
+            <div class="step">
+                <span>5</span>
+                <p>Royalty</p>
+            </div>
+
+        </div>
+
+
+        <!-- DJANGO FORM -->
+
+        <form method="POST" action="{% url 'results' %}">
+
+            {% csrf_token %}
+
+
+            <!-- ========================= -->
+            <!-- STEP 1 -->
+            <!-- ========================= -->
+
+            <section class="assessment-card">
+
+                <div class="assessment-step active-step">
+
+                    <div class="assessment-card-header">
+
+                        <div>
+                            <p class="section-number">STEP 1</p>
+                            <h2>Technical Capability</h2>
+                        </div>
+
+                        <span class="criteria-count">
+                            5 criteria
+                        </span>
+
+                    </div>
+
+
+                    <p class="assessment-description">
+                        Evaluate the technology according to its technical
+                        capability and knowledge-related resources.
+                    </p>
+
+
+                    <div class="criteria-list">
+
+
+                        <!-- Background -->
+
+                        <div class="criterion">
+
+                            <p>Background</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="background" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="background" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="background" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="background" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="background" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="background">
+
+                        </div>
+
+
+                        <!-- Relational Capital -->
+
+                        <div class="criterion">
+
+                            <p>Relational Capital</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="relational_capital" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="relational_capital" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="relational_capital" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="relational_capital" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="relational_capital" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="relational_capital">
+
+                        </div>
+
+
+                        <!-- Academic Production -->
+
+                        <div class="criterion">
+
+                            <p>Academic Production</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="academic_production" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="academic_production" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="academic_production" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="academic_production" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="academic_production" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="academic_production">
+
+                        </div>
+
+
+                        <!-- Business Opportunities -->
+
+                        <div class="criterion">
+
+                            <p>Business Opportunities</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="business_opportunities" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="business_opportunities" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="business_opportunities" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="business_opportunities" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="business_opportunities" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="business_opportunities">
+
+                        </div>
+
+
+                        <!-- Interaction and Sharing -->
+
+                        <div class="criterion">
+
+                            <p>Interaction and Sharing</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="interaction_sharing" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="interaction_sharing" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="interaction_sharing" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="interaction_sharing" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="interaction_sharing" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="interaction_sharing">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="evaluation-actions">
+
+                        <button type="button" class="continue-btn">
+                            Continue →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- STEP 2 -->
+                <!-- ========================= -->
+
+                <div class="assessment-step">
+
+                    <div class="assessment-card-header">
+
+                        <div>
+                            <p class="section-number">STEP 2</p>
+                            <h2>Differentiation</h2>
+                        </div>
+
+                        <span class="criteria-count">
+                            5 criteria
+                        </span>
+
+                    </div>
+
+
+                    <p class="assessment-description">
+                        Evaluate the technology according to its level
+                        of differentiation and competitive advantage.
+                    </p>
+
+
+                    <div class="criteria-list">
+
+
+                        <!-- Critical Innovation -->
+
+                        <div class="criterion">
+
+                            <p>Critical Innovation</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="critical_innovation" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="critical_innovation" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="critical_innovation" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="critical_innovation" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="critical_innovation" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="critical_innovation">
+
+                        </div>
+
+
+                        <!-- Protection -->
+
+                        <div class="criterion">
+
+                            <p>Protection</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="protection" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="protection" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="protection" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="protection" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="protection" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="protection">
+
+                        </div>
+
+
+                        <!-- Partnerships -->
+
+                        <div class="criterion">
+
+                            <p>Partnerships</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="partnerships" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="partnerships" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="partnerships" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="partnerships" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="partnerships" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="partnerships">
+
+                        </div>
+
+
+                        <!-- Application -->
+
+                        <div class="criterion">
+
+                            <p>Application</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="application" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="application" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="application" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="application" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="application" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="application">
+
+                        </div>
+
+
+                        <!-- Validations and Tests -->
+
+                        <div class="criterion">
+
+                            <p>Validations and Tests</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="validations_tests" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="validations_tests" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="validations_tests" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="validations_tests" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="validations_tests" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="validations_tests">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="evaluation-actions">
+
+                        <button type="button" class="back-btn">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="continue-btn">
+                            Continue →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- STEP 3 -->
+                <!-- ========================= -->
+
+                <div class="assessment-step">
+
+                    <div class="assessment-card-header">
+
+                        <div>
+                            <p class="section-number">STEP 3</p>
+                            <h2>Market</h2>
+                        </div>
+
+                        <span class="criteria-count">
+                            5 criteria
+                        </span>
+
+                    </div>
+
+
+                    <p class="assessment-description">
+                        Evaluate the market conditions and the potential
+                        for commercialization.
+                    </p>
+
+
+                    <div class="criteria-list">
+
+
+                        <div class="criterion">
+
+                            <p>Market Identification</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="market_identification" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="market_identification" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="market_identification" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="market_identification" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="market_identification" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="market_identification">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Barriers to Commercialization</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="barriers_commercialization" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="barriers_commercialization" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="barriers_commercialization" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="barriers_commercialization" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="barriers_commercialization" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="barriers_commercialization">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Scenarios</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="scenarios" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="scenarios" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="scenarios" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="scenarios" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="scenarios" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="scenarios">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Environmental</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="environmental" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="environmental" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="environmental" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="environmental" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="environmental" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="environmental">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Regulation</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="regulation" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="regulation" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="regulation" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="regulation" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="regulation" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="regulation">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="evaluation-actions">
+
+                        <button type="button" class="back-btn">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="continue-btn">
+                            Continue →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- STEP 4 -->
+                <!-- ========================= -->
+
+                <div class="assessment-step">
+
+                    <div class="assessment-card-header">
+
+                        <div>
+                            <p class="section-number">STEP 4</p>
+                            <h2>Viability</h2>
+                        </div>
+
+                        <span class="criteria-count">
+                            5 criteria
+                        </span>
+
+                    </div>
+
+
+                    <p class="assessment-description">
+                        Evaluate the financial and operational viability
+                        of the technology.
+                    </p>
+
+
+                    <div class="criteria-list">
+
+
+                        <div class="criterion">
+
+                            <p>Operational</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="operational" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="operational" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="operational" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="operational" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="operational" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="operational">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Inputs</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="inputs" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="inputs" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="inputs" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="inputs" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="inputs" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="inputs">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Taxation</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="taxation" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="taxation" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="taxation" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="taxation" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="taxation" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="taxation">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>Payback and MTA (Minimum Attractiveness Rate)</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="payback_mta" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="payback_mta" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="payback_mta" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="payback_mta" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="payback_mta" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="payback_mta">
+
+                        </div>
+
+
+                        <div class="criterion">
+
+                            <p>NPV and IRR</p>
+
+                            <div class="score-options">
+
+                                <button type="button" class="score-btn" data-name="npv_irr" data-value="0">0</button>
+                                <button type="button" class="score-btn" data-name="npv_irr" data-value="10">10</button>
+                                <button type="button" class="score-btn" data-name="npv_irr" data-value="20">20</button>
+                                <button type="button" class="score-btn" data-name="npv_irr" data-value="30">30</button>
+                                <button type="button" class="score-btn" data-name="npv_irr" data-value="40">40</button>
+
+                            </div>
+
+                            <input type="hidden" name="npv_irr">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="evaluation-actions">
+
+                        <button type="button" class="back-btn">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="continue-btn">
+                            Continue →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- STEP 5 - ROYALTY -->
+                <!-- ========================= -->
+
+                <div class="assessment-step">
+
+                    <div class="assessment-card-header">
+
+                        <div>
+                            <p class="section-number">STEP 5</p>
+                            <h2>Royalty Category</h2>
+                        </div>
+
+                    </div>
+
+
+                    <p class="assessment-description">
+                        Select the category that best represents
+                        your technology.
+                    </p>
+
+
+                    <div class="criterion">
+
+                        <p>Select a royalty category</p>
+
+
+                        <select name="royalty_category" class="royalty-select">
+
+                            <option value="">
+                                Choose a category
+                            </option>
+
+                            <option value="produção e distribuição de energia elétrica">
+                                Produção e distribuição de energia elétrica
+                            </option>
+
+                            <option value="petróleo e distribuição">
+                                Petróleo e distribuição
+                            </option>
+
+                            <option value="transportes em ferro-carris urbanos">
+                                Transportes em ferro-carris urbanos
+                            </option>
+
+                            <option value="comunicações">
+                                Comunicações
+                            </option>
+
+                            <option value="automóveis, caminhões e congêneres">
+                                Automóveis, caminhões e congêneres
+                            </option>
+
+                            <option value="autopeças">
+                                Autopeças
+                            </option>
+
+                            <option value="pneumáticos">
+                                Pneumáticos
+                            </option>
+
+                            <option value="fertilizantes">
+                                Fertilizantes
+                            </option>
+
+                            <option value="produtos químicos básicos">
+                                Produtos químicos básicos
+                            </option>
+
+                            <option value="ferro e aço">
+                                Ferro e aço
+                            </option>
+
+                            <option value="alumínio">
+                                Alumínio
+                            </option>
+
+                            <option value="transformadores, dínamos, geradores de energia">
+                                Transformadores, dínamos, geradores de energia
+                            </option>
+
+                            <option value="motores elétricos para fins industriais">
+                                Motores elétricos para fins industriais
+                            </option>
+
+                            <option value="equipamentos e aparelhos de telefone">
+                                Equipamentos e aparelhos de telefone
+                            </option>
+
+                            <option value="tratores e combinações para agricultura">
+                                Tratores e combinações para agricultura
+                            </option>
+
+                            <option value="equipamentos e peças para indústria extrativas e de transformação">
+                                Equipamentos e peças para indústria extrativas e de transformação
+                            </option>
+
+                            <option value="navios">
+                                Navios
+                            </option>
+
+                            <option value="equipamentos de navios">
+                                Equipamentos de navios
+                            </option>
+
+                            <option value="material de acondicionamento e embalagens">
+                                Material de acondicionamento e embalagens
+                            </option>
+
+                            <option value="produtos alimentares">
+                                Produtos alimentares
+                            </option>
+
+                            <option value="produtos químicos">
+                                Produtos químicos
+                            </option>
+
+                            <option value="tecidos, fios e linhas">
+                                Tecidos, fios e linhas
+                            </option>
+
+                            <option value="calçados e semelhantes">
+                                Calçados e semelhantes
+                            </option>
+
+                            <option value="artefatos de metais">
+                                Artefatos de metais
+                            </option>
+
+                            <option value="artefatos de cimentos e amianto">
+                                Artefatos de cimentos e amianto
+                            </option>
+
+                            <option value="material elétrico">
+                                Material elétrico
+                            </option>
+
+                            <option value="máquinas e aparelhos de uso doméstico não considerados supérfluos">
+                                Máquinas e aparelhos de uso doméstico não considerados supérfluos
+                            </option>
+
+                            <option value="máquinas e aparelhos de escritórios">
+                                Máquinas e aparelhos de escritórios
+                            </option>
+
+                            <option value="aparelhos destinados a fins científicos">
+                                Aparelhos destinados a fins científicos
+                            </option>
+
+                            <option value="artefatos de borracha e matéria plástica">
+                                Artefatos de borracha e matéria plástica
+                            </option>
+
+                            <option value="artigos de barbear">
+                                Artigos de barbear
+                            </option>
+
+                            <option value="pastas dentifrícias">
+                                Pastas dentifrícias
+                            </option>
+
+                            <option value="sabonetes populares">
+                                Sabonetes populares
+                            </option>
+
+                            <option value="outras indústrias de transformação">
+                                Outras indústrias de transformação
+                            </option>
+
+                            <option value="geral (sem patentes)">
+                                Geral (sem patentes)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="evaluation-actions">
+
+                        <button type="button" class="back-btn">
+                            ← Back
+                        </button>
+
+                        <button type="submit" class="continue-btn">
+                            Calculate Results →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </main>
+
+
+    <script>
+
+        const steps = document.querySelectorAll(".assessment-step");
+        const indicators = document.querySelectorAll(".step");
+
+        let currentStep = 0;
+
+
+        function showStep(index) {
+
+            steps.forEach(step => {
+                step.classList.remove("active-step");
+            });
+
+            steps[index].classList.add("active-step");
+
+        }
+
+
+        function updateIndicators() {
+
+            indicators.forEach((indicator, index) => {
+
+                indicator.classList.remove(
+                    "active",
+                    "completed"
+                );
+
+                if (index < currentStep) {
+
+                    indicator.classList.add("completed");
+
+                } else if (index === currentStep) {
+
+                    indicator.classList.add("active");
+
+                }
+
+            });
+
+        }
+
+
+        function validateStep(stepIndex) {
+
+            const currentStepElement = steps[stepIndex];
+
+            const hiddenInputs =
+                currentStepElement.querySelectorAll(
+                    'input[type="hidden"]'
+                );
+
+
+            for (let input of hiddenInputs) {
+
+                if (!input.value) {
+
+                    alert(
+                        "Please select a score for every criterion before continuing."
+                    );
+
+                    return false;
+
+                }
+
+            }
+
+
+            if (stepIndex === 4) {
+
+                const royaltySelect =
+                    currentStepElement.querySelector(
+                        ".royalty-select"
+                    );
+
+                if (!royaltySelect.value) {
+
+                    alert(
+                        "Please select a royalty category before calculating the results."
+                    );
+
+                    return false;
+
+                }
+
+            }
+
+
+            return true;
+
+        }
+
+
+        const scoreButtons =
+            document.querySelectorAll(".score-btn");
+
+
+        scoreButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const criterion =
+                        this.closest(".criterion");
+
+
+                    criterion
+                        .querySelectorAll(".score-btn")
+                        .forEach(btn => {
+
+                            btn.classList.remove(
+                                "selected"
+                            );
+
+                        });
+
+
+                    this.classList.add(
+                        "selected"
+                    );
+
+
+                    const inputName =
+                        this.dataset.name;
+
+
+                    const input =
+                        criterion.querySelector(
+                            `input[name="${inputName}"]`
+                        );
+
+
+                    input.value =
+                        this.dataset.value;
+
+                }
+            );
+
+        });
+
+
+        const continueButtons =
+            document.querySelectorAll(".continue-btn");
+
+
+        continueButtons.forEach(button => {
+
+            if (button.type === "submit") {
+                return;
+            }
+
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        validateStep(currentStep)
+                    ) {
+
+                        currentStep++;
+
+                        showStep(
+                            currentStep
+                        );
+
+                        updateIndicators();
+
+                    }
+
+                }
+            );
+
+        });
+
+
+        const backButtons =
+            document.querySelectorAll(".back-btn");
+
+
+        backButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (currentStep > 0) {
+
+                        currentStep--;
+
+                        showStep(
+                            currentStep
+                        );
+
+                        updateIndicators();
+
+                    }
+
+                }
+            );
+
+        });
+
+
+        showStep(currentStep);
+
+        updateIndicators();
+
+    </script>
+
+</body>
+
+</html>
