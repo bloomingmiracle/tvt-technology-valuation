@@ -15,26 +15,196 @@
 
     <style>
 
-        @media print {
+    @media print {
 
-            .back-link,
-            .evaluation-actions {
-                display: none !important;
-            }
+        /* Hide elements that should not appear in the PDF */
 
-            body {
-                background: white;
-            }
+        .back-link,
+        .evaluation-actions {
+            display: none !important;
+        }
 
-            .evaluation-page {
-                max-width: 100%;
-                margin: 0;
-                padding: 20px;
-            }
+
+        /* General page layout */
+
+        body {
+            background: white;
+        }
+
+
+        .evaluation-page {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 15px;
+        }
+
+
+        /* Prevent thermometer section from splitting */
+
+        .thermometer-section {
+            margin-top: 20px;
+            margin-bottom: 20px;
+
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+
+        .thermometer-section h2 {
+            margin-bottom: 8px;
+        }
+
+
+        .thermometer-description {
+            margin-bottom: 15px;
+        }
+
+
+        /* Compact thermometer layout for printing */
+
+        .development-visual {
+
+            height: 280px;
+
+            display: grid;
+
+            grid-template-columns: 120px 150px 120px;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding: 0;
+
+            margin: 0;
+
+            transform: none;
 
         }
 
-    </style>
+
+        /* Development stages */
+
+        .development-stages {
+
+            width: 120px;
+
+            height: 240px;
+
+        }
+
+
+        .stage {
+
+            padding: 15px 8px;
+
+            font-size: 0.7rem;
+
+        }
+
+
+        /* Remove browser spacing */
+
+        .maturity,
+        .validation,
+        .expansion,
+        .development {
+
+            margin: 0;
+
+        }
+
+
+        /* Thermometer */
+
+        .thermometer-wrapper {
+
+            height: 260px;
+
+            padding-bottom: 0;
+
+        }
+
+
+        .thermometer {
+
+            height: 220px;
+
+            width: 22px;
+
+        }
+
+
+        .thermometer-scale {
+
+            height: 220px;
+
+            font-size: 0.55rem;
+
+            margin-right: 6px;
+
+        }
+
+
+        /* Force the fill to appear */
+
+        .thermometer-fill {
+
+            height: var(--development) !important;
+
+            print-color-adjust: exact;
+
+            -webkit-print-color-adjust: exact;
+
+        }
+
+
+        /* Marker */
+
+        .thermometer-marker {
+
+            bottom: var(--development) !important;
+
+            print-color-adjust: exact;
+
+            -webkit-print-color-adjust: exact;
+
+        }
+
+
+        /* Bulb */
+
+        .thermometer-bulb {
+
+            width: 40px;
+
+            height: 40px;
+
+            print-color-adjust: exact;
+
+            -webkit-print-color-adjust: exact;
+
+        }
+
+
+        /* Result text */
+
+        .thermometer-result {
+
+            margin-top: 10px;
+
+            font-size: 0.8rem;
+
+        }
+
+
+    }
+
+</style>
+
 
 </head>
 
@@ -315,7 +485,106 @@
             </div>
 
 
-            <hr>
+
+            <!-- TECHNOLOGY DEVELOPMENT THERMOMETER -->
+             <!-- TECHNOLOGY DEVELOPMENT THERMOMETER -->
+
+<div
+    class="thermometer-section"
+    style="--development: {{ development_percentage|floatformat:2 }}%;"
+>
+
+    <h2>
+        Technology Development Level
+    </h2>
+
+    <p class="thermometer-description">
+        Visual representation of the technology's development
+        based on the TVT assessment.
+    </p>
+
+
+    <div class="development-visual">
+
+
+        <!-- LEFT STAGES -->
+
+        <div class="development-stages left-stages">
+
+            <div class="stage maturity">
+                Maturity
+            </div>
+
+            <div class="stage validation">
+                Validation
+            </div>
+
+        </div>
+
+
+        <!-- THERMOMETER -->
+
+        <div class="thermometer-wrapper">
+
+            <div class="thermometer-scale">
+
+                <span>100%</span>
+                <span>80%</span>
+                <span>60%</span>
+                <span>40%</span>
+                <span>20%</span>
+                <span>0%</span>
+
+            </div>
+
+
+            <div class="thermometer">
+
+                <div class="thermometer-fill"></div>
+
+                <div class="thermometer-marker">
+
+                    {{ development_percentage|floatformat:2 }}%
+
+                </div>
+
+            </div>
+
+            <div class="thermometer-bulb"></div>
+
+        </div>
+
+
+        <!-- RIGHT STAGES -->
+
+        <div class="development-stages right-stages">
+
+            <div class="stage expansion">
+                Expansion
+            </div>
+
+            <div class="stage development">
+                Development
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="thermometer-result">
+
+        Current Development:
+
+        <strong>
+            {{ development_percentage|floatformat:2 }}%
+        </strong>
+
+    </div>
+
+</div>
+
 
 
             <!-- TECHNOLOGY VALUE -->
